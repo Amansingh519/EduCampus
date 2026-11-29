@@ -1,0 +1,391 @@
+
+.lc-page {
+  color: #1b2540;
+  padding: 8px;
+}
+
+.lc-heading,
+.lc-meeting-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.lc-heading h2,
+.lc-meeting-header h3 {
+  margin: 0 0 8px;
+}
+
+.lc-heading p,
+.lc-meeting-header p,
+.lc-help {
+  color: #7d879e;
+  font-size: 13px;
+}
+
+.lc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lc-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.lc-primary {
+  background: #3157c8;
+  color: white;
+}
+
+.lc-secondary {
+  background: white;
+  color: #334155;
+  border: 1px solid #dfe5ef;
+}
+
+.lc-danger {
+  background: #fff0ef;
+  color: #b42318;
+}
+
+.lc-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.lc-card,
+.lc-empty,
+.lc-meeting {
+  background: white;
+  border: 1px solid #e5eaf3;
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.lc-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #3157c8;
+}
+
+.lc-card h3 {
+  margin: 16px 0 10px;
+}
+
+.lc-card p {
+  color: #667085;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.lc-status {
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 11px;
+  text-transform: capitalize;
+}
+
+.lc-status-live {
+  color: #187744;
+  background: #e3f7eb;
+}
+
+.lc-status-scheduled {
+  color: #946b0b;
+  background: #fff5dc;
+}
+
+.lc-status-ended {
+  color: #667085;
+  background: #edf0f5;
+}
+
+.lc-empty {
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  color: #667085;
+}
+
+.lc-error {
+  background: #fff0ef;
+  color: #b42318;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 15px;
+}
+
+.lc-meeting {
+  padding: 0;
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+
+.lc-meeting-header {
+  padding: 16px;
+  margin: 0;
+}
+
+.lc-meeting-frame {
+  width: 100%;
+  height: min(70vh, 700px);
+  min-height: 400px;
+  background: #172443;
+}
+
+.lc-meeting-frame iframe {
+  border: 0;
+}
+
+.lc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px;
+  background: #172443;
+  color: white;
+}
+
+.lc-toolbar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+
+.lc-help {
+  padding: 0 16px 12px;
+}
+
+@media (max-width: 600px) {
+  .lc-meeting-frame {
+    min-height: 350px;
+    height: 60vh;
+  }
+}
+
+.lc-actions,
+.lc-form-actions,
+.lc-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lc-form {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e5eaf3;
+  border-radius: 14px;
+}
+
+.lc-form h3 {
+  margin: 0 0 8px;
+}
+
+.lc-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.lc-form input,
+.lc-form select,
+.lc-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #dfe5ef;
+  border-radius: 8px;
+  background: white;
+  color: #1b2540;
+  font: inherit;
+}
+
+.lc-form input:focus,
+.lc-form select:focus,
+.lc-form textarea:focus {
+  outline: 2px solid #c7d2fe;
+  border-color: #3157c8;
+}
+
+.lc-form-actions {
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.lc-notice {
+  margin-bottom: 15px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #e3f7eb;
+  color: #187744;
+}
+
+.lc-card-actions {
+  margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+  .lc-actions {
+    width: 100%;
+  }
+
+  .lc-actions .lc-button {
+    flex: 1;
+  }
+
+  .lc-form {
+    padding: 15px;
+  }
+}
+/* LiveKit meeting container */
+.lc-livekit-frame {
+  width: 100%;
+  height: 70vh;
+  min-height: 480px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111827;
+}
+
+.lc-livekit-frame .lk-video-conference {
+  height: 100%;
+}
+
+/* Keep meeting content responsive */
+@media (max-width: 768px) {
+  .lc-livekit-frame {
+    height: 65vh;
+    min-height: 400px;
+  }
+
+  .lc-meeting-header {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}
+/* ===== LiveKit Classroom UI Improvements ===== */
+
+.lc-meeting-frame {
+  background: #0f172a;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 520px;
+}
+
+/* LiveKit main container */
+.lc-meeting-frame [data-lk-theme="default"],
+.lc-meeting-frame .lk-room-container {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  min-height: 520px;
+}
+
+/* Control bar */
+.lc-meeting-frame .lk-control-bar {
+  background: #111827 !important;
+  border-top: 1px solid #334155 !important;
+  padding: 14px !important;
+  gap: 12px !important;
+}
+
+/* All control buttons */
+.lc-meeting-frame .lk-button,
+.lc-meeting-frame button {
+  background: #263449 !important;
+  color: #ffffff !important;
+  border: 1px solid #475569 !important;
+  border-radius: 10px !important;
+  min-height: 44px !important;
+  padding: 10px 16px !important;
+  opacity: 1 !important;
+}
+
+/* Hover effect */
+.lc-meeting-frame .lk-button:hover,
+.lc-meeting-frame button:hover {
+  background: #3b4d66 !important;
+}
+
+/* Disabled buttons */
+.lc-meeting-frame button:disabled {
+  opacity: 0.65 !important;
+  cursor: not-allowed !important;
+}
+
+/* Icons */
+.lc-meeting-frame .lk-button svg {
+  color: #ffffff !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* Microphone / camera toggled OFF */
+.lc-meeting-frame .lk-button[data-lk-muted="true"] {
+  background: #b91c1c !important;
+  border-color: #ef4444 !important;
+}
+
+/* Leave button */
+.lc-meeting-frame .lk-disconnect-button {
+  background: #dc2626 !important;
+  color: white !important;
+  border-color: #ef4444 !important;
+}
+
+/* Participant names */
+.lc-meeting-frame .lk-participant-name {
+  background: rgba(15, 23, 42, 0.9) !important;
+  color: #ffffff !important;
+  padding: 5px 10px !important;
+  border-radius: 6px !important;
+}
+
+/* Chat panel */
+.lc-meeting-frame .lk-chat {
+  background: #ffffff !important;
+  color: #111827 !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .lc-meeting-frame,
+  .lc-meeting-frame .lk-room-container {
+    min-height: 420px;
+  }
+
+  .lc-meeting-frame .lk-control-bar {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+
+  .lc-meeting-frame .lk-button,
+  .lc-meeting-frame button {
+    padding: 8px 12px !important;
+    min-height: 40px !important;
+  }
+}
