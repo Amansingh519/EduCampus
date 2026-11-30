@@ -274,3 +274,49 @@
     padding: 16px;
   }
 }
+
+/* Compact, scrollable navigation for small screens */
+@media (max-width: 650px) {
+  .student-sidebar {
+    overflow-x: hidden;
+  }
+
+  .student-sidebar-nav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 0 2px 3px;
+    scrollbar-width: none;
+  }
+
+  .student-sidebar-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .student-sidebar-nav .student-nav-item {
+    flex: 0 0 auto;
+    margin: 0;
+  }
+
+  .student-topbar {
+    align-items: flex-start;
+  }
+
+  .student-topbar-actions {
+    flex-shrink: 0;
+  }
+
+  .student-home-button {
+    font-size: 0;
+  }
+
+  .student-home-button svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .student-welcome-banner,
+  .faculty-welcome-banner {
+    min-height: auto;
+  }
+}

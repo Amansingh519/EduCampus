@@ -17,8 +17,8 @@ const router = express.Router();
 ===================================================== */
 router.get("/my", authMiddleware("faculty"), async (req, res) => {
   try {
-    const sevenDaysAgo = new Date(
-      Date.now() - 7 * 24 * 60 * 60 * 1000
+    const oneDayAgo = new Date(
+      Date.now() - 1 * 24 * 60 * 60 * 1000
     );
 
     const classes = await LiveClass.find({
@@ -28,7 +28,7 @@ router.get("/my", authMiddleware("faculty"), async (req, res) => {
         { status: "live" },
         {
           status: "ended",
-          endedAt: { $gte: sevenDaysAgo },
+          endedAt: { $gte: oneDayAgo },
         },
       ],
     })

@@ -138,7 +138,7 @@ export default function Register() {
               <p>Enter your details to get started.</p>
             </div>
 
-            <div className="role-picker">
+            <div className="role-picker registration-role-picker">
               <button
                 type="button"
                 className={role === 'student' ? 'role-choice active' : 'role-choice'}

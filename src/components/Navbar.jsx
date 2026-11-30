@@ -15,11 +15,17 @@ export default function Navbar() {
           <span>Edu<span className="brand-accent">Campus</span></span>
         </Link>
 
-        <button className="mobile-menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">
+        <button
+          className="mobile-menu-button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle navigation"
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+        >
           {menuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
 
-        <nav className={`nav-links ${menuOpen ? 'nav-open' : ''}`}>
+        <nav id="primary-navigation" className={`nav-links ${menuOpen ? 'nav-open' : ''}`}>
           <a href="/#about" onClick={closeMenu}>About</a>
           <a href="/#features" onClick={closeMenu}>Features</a>
           <a href="/#how-it-works" onClick={closeMenu}>How it works</a>

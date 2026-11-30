@@ -480,10 +480,18 @@ export default function FacultyDashboard() {
         </section>
 
         <section className="faculty-stat-grid">
-          <article className="faculty-stat"><span className="faculty-stat-icon purple"><Users size={20} /></span><span>My students</span><strong>{attendanceStudents.length || '—'}</strong><small>Students in selected subject</small></article>
-          <article className="faculty-stat"><span className="faculty-stat-icon blue"><BookOpen size={20} /></span><span>My classes</span><strong>{subjects.length}</strong><small>Subjects added by you</small></article>
-          <article className="faculty-stat"><span className="faculty-stat-icon green"><ClipboardCheck size={20} /></span><span>Assignments</span><strong>{assignments.length}</strong><small>Assignments created</small></article>
-          <article className="faculty-stat"><span className="faculty-stat-icon orange"><CalendarDays size={20} /></span><span>Timetable entries</span><strong>{timetable.length}</strong><small>Scheduled classes</small></article>
+          <Link className="faculty-stat faculty-stat-link" to="/faculty/attendance" aria-label="Open attendance management">
+            <span className="faculty-stat-icon purple"><Users size={20} /></span><span>My students</span><strong>{attendanceStudents.length || '—'}</strong><small>Students in selected subject</small>
+          </Link>
+          <Link className="faculty-stat faculty-stat-link" to="/faculty/classes" aria-label="Open my classes">
+            <span className="faculty-stat-icon blue"><BookOpen size={20} /></span><span>My classes</span><strong>{subjects.length}</strong><small>Subjects added by you</small>
+          </Link>
+          <Link className="faculty-stat faculty-stat-link" to="/faculty/assignments" aria-label="Open assignments">
+            <span className="faculty-stat-icon green"><ClipboardCheck size={20} /></span><span>Assignments</span><strong>{assignments.length}</strong><small>Assignments created</small>
+          </Link>
+          <Link className="faculty-stat faculty-stat-link" to="/faculty/timetable" aria-label="Open timetable">
+            <span className="faculty-stat-icon orange"><CalendarDays size={20} /></span><span>Timetable entries</span><strong>{timetable.length}</strong><small>Scheduled classes</small>
+          </Link>
         </section>
 
         <section className="faculty-panel">

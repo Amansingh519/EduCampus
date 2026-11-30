@@ -65,7 +65,7 @@ function MeetingRoom({ liveClass, onClose }) {
         }
 
         if (!data.token || !data.serverUrl) {
-          throw new Error("Backend se LiveKit token ya server URL nahi mila.");
+          throw new Error("Do not get the Server URL and livekit token from Backend.");
         }
 
         if (!cancelled) {
@@ -74,7 +74,7 @@ function MeetingRoom({ liveClass, onClose }) {
         }
       } catch (err) {
         if (!cancelled) {
-          setError(err.message || "Meeting connect nahi ho paayi.");
+          setError(err.message || "Meeting was notconnected.");
         }
       } finally {
         if (!cancelled) {
@@ -108,7 +108,7 @@ function MeetingRoom({ liveClass, onClose }) {
       </div>
 
       {loading && (
-        <div className="lc-help">Live class connect ho rahi hai...</div>
+        <div className="lc-help">Live class was connecting ...</div>
       )}
 
       {error && <div className="lc-error">{error}</div>}
@@ -130,8 +130,8 @@ function MeetingRoom({ liveClass, onClose }) {
       )}
 
       <p className="lc-help">
-        Camera, microphone, screen sharing aur participants ke controls
-        meeting ke andar milenge.
+        Camera, microphone, screen sharing and participants ke controls
+       inside the  meeting .
       </p>
     </section>
   );
@@ -181,7 +181,7 @@ export default function LiveClasses({ role = "student" }) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Classes load nahi hui.");
+        throw new Error(data.message || "Classes was not loaded.");
       }
 
       setClasses(
@@ -190,7 +190,7 @@ export default function LiveClasses({ role = "student" }) {
           : data.classes || data.liveClasses || []
       );
     } catch (err) {
-      setError(err.message || "Backend se connect nahi ho paaya.");
+      setError(err.message || "Backend was not connected.");
     } finally {
       setLoading(false);
     }
@@ -213,12 +213,12 @@ export default function LiveClasses({ role = "student" }) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Subjects load nahi hue.");
+        throw new Error(data.message || "Subjects was not loaded.");
       }
 
       setSubjects(data.subjects || []);
     } catch (err) {
-      setError(err.message || "Subjects load nahi hue.");
+      setError(err.message || "Subjects was not loaded.");
     }
   }, [role]);
 
@@ -240,12 +240,12 @@ export default function LiveClasses({ role = "student" }) {
     setNotice("");
 
     if (!currentSubject) {
-      setError("Pehle apna subject select karo.");
+      setError("first select your subject.");
       return;
     }
 
     if (new Date(scheduledAt).getTime() <= Date.now()) {
-      setError("Future date aur time select karo.");
+      setError("firstly select Future date and time .");
       return;
     }
 
@@ -272,7 +272,7 @@ export default function LiveClasses({ role = "student" }) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Class schedule nahi hui.");
+        throw new Error(data.message || "Class was not scheduled.");
       }
 
       setTitle("");
@@ -280,11 +280,11 @@ export default function LiveClasses({ role = "student" }) {
       setSelectedSubject("");
       setScheduledAt(getLocalDateTime());
       setShowForm(false);
-      setNotice("Live class successfully schedule ho gayi.");
+      setNotice("Live class successfully scheduled.");
 
       await loadClasses();
     } catch (err) {
-      setError(err.message || "Class schedule nahi ho paayi.");
+      setError(err.message || "Class was not scheduled.");
     } finally {
       setSaving(false);
     }
@@ -303,7 +303,7 @@ export default function LiveClasses({ role = "student" }) {
       const authToken = token();
 
       if (!authToken) {
-        throw new Error("Login token nahi mila. Dobara login karo.");
+        throw new Error("Login token was not found. Please login again.");
       }
 
       const response = await fetch(`${API_URL}/livekit/token`, {
@@ -320,11 +320,11 @@ export default function LiveClasses({ role = "student" }) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Live class join nahi ho paayi.");
+        throw new Error(data.message || "Live class not joined.");
       }
 
       if (!data.token || !data.serverUrl) {
-        throw new Error("Backend se LiveKit credentials nahi mile.");
+        throw new Error("do not get the Livekit credential from Backend server.");
       }
 
       setMeeting({
@@ -333,7 +333,7 @@ export default function LiveClasses({ role = "student" }) {
         liveKitServerUrl: data.serverUrl,
       });
     } catch (err) {
-      setError(err.message || "Live class join nahi ho paayi.");
+      setError(err.message || "Live class not joined.");
     } finally {
       setJoining(false);
     }
@@ -363,7 +363,7 @@ export default function LiveClasses({ role = "student" }) {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "Class status update nahi hua.");
+        throw new Error(data.message || "Class status was not updated.");
       }
 
       await loadClasses();
@@ -378,7 +378,7 @@ export default function LiveClasses({ role = "student" }) {
         setNotice("Live class end ho gayi.");
       }
     } catch (err) {
-      setError(err.message || "Class update nahi ho paayi.");
+      setError(err.message || "Class status was not updated.");
     }
   };
 
@@ -431,7 +431,7 @@ export default function LiveClasses({ role = "student" }) {
       {notice && <div className="lc-notice">{notice}</div>}
 
       {joining && (
-        <div className="lc-notice">LiveKit room connect ho raha hai...</div>
+        <div className="lc-notice">LiveKit room was connecting...</div>
       )}
 
       {/* FACULTY SCHEDULE FORM */}
@@ -468,7 +468,7 @@ export default function LiveClasses({ role = "student" }) {
             id="lc-title"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
-            placeholder="e.g. Introduction to DBMS"
+            placeholder="e.g. Subject"
             maxLength={150}
             required
           />
@@ -495,8 +495,8 @@ export default function LiveClasses({ role = "student" }) {
 
           {subjects.length === 0 && (
             <p className="lc-help">
-              No subjects found. Pehle apne faculty account mein subject add
-              karo aur phir Refresh dabao.
+              No subjects found.firsty add subject in your faculty accountand then refresh it.
+              
             </p>
           )}
 

@@ -147,7 +147,7 @@ export default function Login() {
               <p>Choose your role and enter your details.</p>
             </div>
 
-            <div className="role-picker">
+            <div className="role-picker login-role-picker">
               <button
                 type="button"
                 className={
