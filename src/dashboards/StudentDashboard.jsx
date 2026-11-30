@@ -7,7 +7,7 @@ import {
 } from 'lucide-react'
 import '../styles/student.css'
 import LiveClasses from "../components/LiveClasses";
-const API_URL = 'http://localhost:5000/api'
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api"
 
 const PAGE_INFO = {
   '/student/dashboard': { title: 'Student Dashboard', subtitle: 'Your learning at a glance' },

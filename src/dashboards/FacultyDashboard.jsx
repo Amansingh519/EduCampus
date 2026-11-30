@@ -7,7 +7,7 @@ import {
 } from 'lucide-react'
 import '../styles/faculty.css'
 import LiveClasses from "../components/LiveClasses";
-const API_URL = 'http://localhost:5000/api'
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api"
 const today = () => new Date().toISOString().slice(0, 10)
 
 export default function FacultyDashboard() {

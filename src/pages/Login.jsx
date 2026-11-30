@@ -12,7 +12,7 @@ import {
 } from 'lucide-react'
 import '../styles/auth.css'
 
-const API_URL = 'http://localhost:5000/api'
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api"
 
 export default function Login() {
   const [role, setRole] = useState('student')
